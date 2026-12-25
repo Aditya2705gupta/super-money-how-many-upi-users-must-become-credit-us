@@ -3,7 +3,7 @@
 An independent project on **super.money**, built with public information by Aditya Gupta, B.Tech, NSUT.
 It is not affiliated with or endorsed by super.money.
 
-**Live prototype:** {{LIVE_URL}}  ·  **Report:** [report/report.pdf](report/report.pdf)
+**Live prototype:** https://super-money-how-many-upi-users-must.vercel.app  ·  **Report:** [report/report.pdf](report/report.pdf)
 
 > NPCI app volumes are live public data and the FY26 figures are published. The payer funnel, cohorts and cashback
 > are **synthetic**, generated to match public totals. Funnel findings are illustrative, not the company's real numbers.

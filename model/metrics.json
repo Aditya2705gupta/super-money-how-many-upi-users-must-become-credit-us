@@ -1,0 +1,20 @@
+{
+  "k": 4,
+  "silhouette_by_k": {
+    "3": 0.229,
+    "4": 0.235,
+    "5": 0.227,
+    "6": 0.233
+  },
+  "features": [
+    "log txns_month",
+    "log avg_ticket",
+    "merchant_share"
+  ],
+  "cohorts": {
+    "Transfer payers": 5099,
+    "Small-ticket shoppers": 5053,
+    "Occasional payers": 4979,
+    "Frequent shoppers": 4869
+  }
+}

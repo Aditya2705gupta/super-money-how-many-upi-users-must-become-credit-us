@@ -2,28 +2,178 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>How many UPI users must become credit users: a funnel economics scorecard from NPCI volume to loan revenue</title>
+  <title>How many UPI users must become credit users: a funnel economics scorecard for super.money</title>
   <style>
-    @page { margin: 18mm; }
-    body { font: 11pt/1.5 Georgia, serif; color: #222; max-width: 680px; margin: 0 auto; }
-    h1 { font-size: 22pt; margin: 0 0 4px; }
-    h2 { font: 600 13pt Helvetica, Arial, sans-serif; margin: 24px 0 6px; }
-    .sub, .note { font: 9pt Helvetica, Arial, sans-serif; color: #666; }
-    table { border-collapse: collapse; width: 100%; font: 9.5pt Helvetica, Arial, sans-serif; }
-    th, td { border-bottom: 1px solid #ddd; padding: 5px 8px; text-align: left; }
+    @page { size: A4; margin: 18mm; }
+    body { font: 10.5pt/1.5 Helvetica, Arial, sans-serif; color: #0a1317; max-width: 690px; margin: 0 auto; }
+    h1 { font-size: 20pt; line-height: 1.2; margin: 0 0 6px; font-weight: 600; }
+    h2 { font-size: 13pt; margin: 22px 0 6px; font-weight: 600; }
+    .sub, .note { font-size: 9pt; color: #445564; }
+    .page { break-after: page; }
+    .big { display: flex; gap: 28px; margin: 14px 0; padding: 12px 0; border-top: 1px solid #ccd3db; border-bottom: 1px solid #ccd3db; }
+    .big div { flex: 1; } .big b { display: block; font-size: 20pt; font-weight: 600; color: #4433cc; font-variant-numeric: tabular-nums; }
+    .big span { font-size: 9pt; color: #445564; }
+    table { border-collapse: collapse; width: 100%; font-size: 9.5pt; margin: 8px 0; }
+    th, td { border-bottom: 1px solid #e1e6eb; padding: 4px 6px; text-align: left; }
+    th { color: #445564; font-weight: 600; }
+    td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.me td { font-weight: 600; }
     img { max-width: 100%; }
+    blockquote { margin: 8px 0; padding-left: 12px; border-left: 3px solid #ccd3db; color: #445564; }
+    ul, ol { padding-left: 20px; } li { margin-bottom: 4px; }
   </style>
 </head>
 <body>
-  <h1>How many UPI users must become credit users: a funnel economics scorecard from NPCI volume to loan revenue</h1>
-  <p class="sub">An independent project on super.money by Aditya Gupta, NSUT. Synthetic data.</p>
-  <h2>Problem</h2><p>REPLACE: problem and public evidence.</p>
-  <h2>The customer</h2><p>REPLACE: who feels it, where in their journey, real quotes.</p>
-  <h2>Product thinking</h2><p>REPLACE: why this first, success and guardrail metrics, smallest version, trade-off.</p>
-  <h2>Approach</h2><p>REPLACE: data, SQL, model, prototype.</p>
-  <h2>Findings</h2><p>REPLACE: numbers from the code, with a table or chart.</p>
-  <h2>Recommendation</h2><p>REPLACE: what to change, who owns it, expected impact, how to test it.</p>
-  <h2>How I used AI</h2><p>REPLACE: what Claude generated, what was checked by hand, one correction.</p>
-  <p class="note">Not affiliated with or endorsed by super.money.</p>
+  <section class="page">
+    <h1>How many UPI users must become credit users</h1>
+    <p class="sub">A funnel economics scorecard for super.money, from NPCI volume to loan revenue. An independent project by
+      Aditya Gupta, B.Tech, NSUT, built from public information. Not affiliated with or endorsed by super.money.
+      NPCI app volumes are live public data; the payer funnel and cohorts are synthetic.</p>
+
+    <h2>The question</h2>
+    <p>UPI brings super.money its users; credit brings its money. In FY26 the loan marketplace earned Rs 247.8 crore of
+      Rs 292.4 crore operating revenue (84.7%), while marketing cost Rs 341 crore and the net loss was Rs 263.8 crore.
+      Marketing alone was Rs 1.17 for every rupee of revenue. So the question for the growth and consumer credit team is
+      not "how fast does UPI volume grow" but:</p>
+    <p><b>How many of every 1,000 monthly UPI users must become credit users for loan revenue to cover marketing, or to
+      close the loss, and which payers could they come from?</b></p>
+    <div class="big">
+      <div><b>62</b><span>credit users per 1,000 monthly UPI users that FY26 loan revenue implies at Rs 2,000 a year each</span></div>
+      <div><b>85</b><span>needed to cover the Rs 341 crore marketing bill (1.38x)</span></div>
+      <div><b>128</b><span>needed to close the Rs 263.8 crore loss with costs held flat (2.06x)</span></div>
+    </div>
+    <p>The Rs 2,000 a year per credit user is my assumption; nothing public says what a credit user earns super.money.
+      The growth needed, 1.38x and 2.06x, does not depend on it: both the target and today's level scale with one over
+      revenue per user, so their ratio is fixed by the FY26 figures alone.</p>
+
+    <h2>Who this is for</h2>
+    <p>The growth or consumer credit manager deciding whether the next rupee goes to UPI cashback, secured cards from an FD
+      of Rs 100, checkout credit or personal loans; and product analytics, whose published North Stars are eligibility,
+      approval, adoption, repayment, delinquency and collection efficiency. On the other side is the young payer
+      (72% of users are under 30, a company claim) whose small rewards decide whether they stay:</p>
+    <blockquote>"For the first 5 payments, you get Rs 2-Rs 7, after which it drops to just Rs 0.10 per transaction. With a
+      minimum withdrawal limit of Rs 20, reaching that amount at Rs 0.10 per payment will take forever!" (Google Play
+      review, 30 Nov 2026, via StoreTally)</blockquote>
+    <p>At the low end of that range a payer has Rs 10.10 after six payments and needs 99 more to withdraw: about 4.9 months
+      at the 20.2 payments a month that super.money's November volume implies per monthly user. Cashback that slow does
+      not keep the payer, and it does not move them toward credit either.</p>
+  </section>
+
+  <section class="page">
+    <h2>Data sources</h2>
+    <table>
+      <tr><th>Data</th><th>Kind</th><th>What it gives</th></tr>
+      <tr><td>data/live/upi_app_volume.csv</td><td>Live, scraped</td><td>NPCI monthly UPI app volume (and value where reported) for super.money, PhonePe, Google Pay, Paytm, Navi, CRED, WhatsApp and the UPI total, Nov 2025 to Nov 2026, as reported by MediaNama and Inc42. NPCI's own pages disallow scraping in robots.txt.</td></tr>
+      <tr><td>data/published_figures.csv</td><td>Published</td><td>FY26 revenue, loan revenue, loss, marketing (productgrowth.in, IncBusiness) and about 20 million monthly users (RetailIntel, Sep 2026).</td></tr>
+      <tr><td>data/payers.csv</td><td>Synthetic</td><td>20,000 payers, each standing for 1,000 monthly users: payments a month, ticket, merchant share, cashback, and the funnel flags eligible, approved, adopted, repaying.</td></tr>
+      <tr><td>data/payer_cohorts.csv</td><td>Model output</td><td>k-means cohort for each synthetic payer.</td></tr>
+    </table>
+
+    <h2>Method</h2>
+    <ol>
+      <li><b>Scrape.</b> <code>scraper/scrape.py</code> reads four news articles through a polite fetcher (robots.txt, 1
+        second between requests) and parses two sentence shapes ("X processed N million transactions worth Rs V crore",
+        "from N million in October") into one row per app and month.</li>
+      <li><b>Synthesise.</b> <code>generate_dataset.py</code> draws payers so that the averages match November 2026:
+        20.2 payments per user a month (403.96 million / 20 million) and a Rs 525 value-weighted ticket (Rs 21,192 crore /
+        403.96 million), 72% under 30, and the review's cashback rule. The funnel shape is assumed: payment history drives
+        eligibility, ticket size and age drive approval, merchant share drives adoption. The adoption rate is then tuned
+        so that at Rs 2,000 a credit user the funnel reproduces FY26 loan revenue (62 per 1,000).</li>
+      <li><b>SQL on Neon Postgres.</b> Nine named queries: the app scorecard (RANK, month-on-month and year-on-year
+        self-joins), monthly changes (LAG), FY26 ratios (FILTER), the funnel (FIRST_VALUE, LAG), funnel by product and
+        cohort, the break-even grid (generate_series over Rs 500-5,000) and each cohort's share of the gap.</li>
+      <li><b>Cohorts.</b> <code>model/cohorts.py</code> runs k-means on log payments, log ticket and merchant share,
+        k = 3-6, and keeps the best silhouette (k = 4, 0.235: weak structure, so the cohorts are a targeting hypothesis).</li>
+      <li><b>Prototype.</b> One screen: a phone showing the payer's two journeys, and a team view where revenue per
+        credit user, the target and cashback per payer are sliders that recompute every number.</li>
+    </ol>
+
+    <h2>super.money against the challenger set, November 2026</h2>
+    <table>
+      <tr><th class="n">#</th><th>App</th><th class="n">Transactions</th><th class="n">Share of UPI</th><th class="n">Avg ticket</th><th class="n">MoM</th><th class="n">YoY</th></tr>
+      <tr><td class="n">1</td><td>PhonePe</td><td class="n">11.10 bn</td><td class="n">44.90%</td><td class="n">Rs 1,339</td><td class="n">-3.3%</td><td class="n">–</td></tr>
+      <tr><td class="n">2</td><td>Google Pay</td><td class="n">7.76 bn</td><td class="n">31.39%</td><td class="n">Rs 1,322</td><td class="n">–</td><td class="n">–</td></tr>
+      <tr><td class="n">3</td><td>Paytm</td><td class="n">1.94 bn</td><td class="n">7.85%</td><td class="n">–</td><td class="n">-4.0%</td><td class="n">+27.6%</td></tr>
+      <tr><td class="n">4</td><td>Navi</td><td class="n">1.36 bn</td><td class="n">5.50%</td><td class="n">–</td><td class="n">+7.1%</td><td class="n">+124.2%</td></tr>
+      <tr class="me"><td class="n">5</td><td>super.money</td><td class="n">404.0 mn</td><td class="n">1.63%</td><td class="n">Rs 525</td><td class="n">-3.5%</td><td class="n">+52.4%</td></tr>
+      <tr><td class="n">6</td><td>WhatsApp</td><td class="n">216.5 mn</td><td class="n">0.88%</td><td class="n">–</td><td class="n">+0.6%</td><td class="n">+148.6%</td></tr>
+      <tr><td class="n">7</td><td>CRED</td><td class="n">142.8 mn</td><td class="n">0.58%</td><td class="n">Rs 4,223</td><td class="n">–</td><td class="n">–</td></tr>
+    </table>
+    <p class="note">A dash means the source articles did not give the figure. Share is of the 24.72 billion UPI total.</p>
+    <p>super.money's ticket is Rs 525 against about Rs 1,330 on PhonePe and Google Pay: many small payments, which is
+      exactly the behaviour the cashback rewards and the slowest route to a Rs 20 withdrawal.</p>
+  </section>
+
+  <section class="page">
+    <h2>Finding 1: credit users must grow 1.38x to pay for marketing, whatever they earn</h2>
+    <img src="chart.png" alt="Line chart: credit users needed per 1,000 monthly UPI users against revenue per credit user, for break even, covering marketing, and what FY26 implies">
+    <p>FY26 loan revenue is Rs 1,23,900 a year per 1,000 monthly users. At Rs 2,000 a credit user that is 62 credit users
+      per 1,000; covering marketing needs 85.3 and breaking even needs 127.9. At Rs 1,000 a credit user the numbers double
+      (124, 171 and 256); at Rs 4,000 they halve. The ratio stays 1.38x and 2.06x.</p>
+
+    <h2>Finding 2: the approved pool can cover marketing but not break-even</h2>
+    <table>
+      <tr><th>Synthetic funnel stage</th><th class="n">Per 1,000 payers</th><th class="n">From stage before</th></tr>
+      <tr><td>Monthly UPI payer</td><td class="n">1,000</td><td class="n">–</td></tr>
+      <tr><td>Eligible for credit</td><td class="n">319.8</td><td class="n">32.0%</td></tr>
+      <tr><td>Approved</td><td class="n">146.6</td><td class="n">45.8%</td></tr>
+      <tr><td>Adopted (credit user)</td><td class="n">62.0</td><td class="n">42.3%</td></tr>
+      <tr><td>Repaying on time</td><td class="n">55.4</td><td class="n">89.4%</td></tr>
+    </table>
+    <p>At Rs 2,000 the marketing gap is 23.3 credit users per 1,000. The synthetic funnel has 84.7 approved payers per
+      1,000 who do not use credit, so 28% of them starting would close it. The break-even gap is 66.0 per 1,000, which
+      would need 78% of that pool: unrealistic from adoption alone, so break-even also needs more payers made eligible
+      and approved.</p>
+
+    <h2>Finding 3: two cohorts each hold enough approved non-users to close the marketing gap</h2>
+    <table>
+      <tr><th>Cohort (synthetic)</th><th class="n">Share</th><th class="n">Payments a month</th><th class="n">Avg ticket</th><th class="n">Credit users per 1,000</th><th class="n">Approved, not using, per 1,000 of all</th><th class="n">Cashback per credit user a year</th></tr>
+      <tr><td>Frequent shoppers</td><td class="n">24.3%</td><td class="n">38.4</td><td class="n">Rs 556</td><td class="n">99.4</td><td class="n">23.8</td><td class="n">Rs 587</td></tr>
+      <tr><td>Transfer payers</td><td class="n">25.5%</td><td class="n">16.5</td><td class="n">Rs 587</td><td class="n">56.7</td><td class="n">23.6</td><td class="n">Rs 563</td></tr>
+      <tr><td>Occasional payers</td><td class="n">24.9%</td><td class="n">10.0</td><td class="n">Rs 805</td><td class="n">51.0</td><td class="n">21.8</td><td class="n">Rs 645</td></tr>
+      <tr><td>Small-ticket shoppers</td><td class="n">25.3%</td><td class="n">16.5</td><td class="n">Rs 224</td><td class="n">42.0</td><td class="n">15.5</td><td class="n">Rs 936</td></tr>
+    </table>
+    <p>Frequent shoppers (23.8) and transfer payers (23.6) each have about as many approved non-users as the 23.3 gap.
+      Small-ticket shoppers convert least and cost the most cashback per credit user (Rs 936 a year). In this synthetic
+      set, cashback is Rs 3.37 a payer a month, about Rs 80.9 crore a year (23.7% of FY26 marketing) or Rs 653 per credit
+      user a year against Rs 2,752 of marketing per credit user.</p>
+  </section>
+
+  <section class="page">
+    <h2>Recommendation</h2>
+    <ol>
+      <li><b>Track credit users per 1,000 monthly UPI users as the growth North Star, with 85 (at Rs 2,000) as the
+        marketing line.</b> Owner: growth and product analytics. Report it monthly next to the NPCI volume the company
+        is already ranked on; replace my Rs 2,000 with the real revenue per credit user and the line moves, the 1.38x does not.</li>
+      <li><b>Offer a secured card (FD from Rs 100) to approved non-users in place of Rs 0.10 cashback, starting with
+        frequent shoppers.</b> Owner: consumer credit PM with growth. Expected impact in this model: if 28% of the
+        approved non-users start, loan revenue covers marketing.</li>
+      <li><b>Test it before scaling.</b> A/B on approved non-users in the frequent-shopper cohort: control keeps today's
+        cashback, variant sees the card offer after a payment. Eight weeks. Success metric: credit users per 1,000 in the
+        cell. Guardrails: on-time repayment no lower than control's, and payments a month not down more than 5%.
+        Decision rule: ship if the adoption lift is significant at 95% and both guardrails hold.</li>
+    </ol>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li>The funnel, cohorts and cashback are synthetic. Real eligibility, approval and repayment rates are not public;
+        only the FY26 totals and NPCI volumes are real.</li>
+      <li>Revenue per credit user is an assumption, shown as a Rs 500-5,000 band. The 1.38x and 2.06x do not depend on it.</li>
+      <li>FY26 ran April 2025 to March 2026, when volume was lower (265 million in November 2025), but I divide by the
+        about 20 million monthly users reported in September 2026. Per-user figures for FY26 are therefore understated.</li>
+      <li>"Break even" holds every cost flat. More credit users would add cost (acquisition, servicing), so the real
+        break-even point is higher.</li>
+      <li>The challenger table covers the apps the news articles reported. BHIM, FamApp and Amazon Pay appear only as
+        shares in the research, so they are left out; values and growth are missing where the articles did not give them.</li>
+    </ul>
+
+    <h2>How I used AI</h2>
+    <p>Claude wrote the first drafts of the scraper, the SQL, the generator and the page. I checked the scraped rows
+      against the figures quoted in the research (403.96 million, Rs 21,192 crore, 418.74 million in October, +52.4%
+      year on year), recomputed the break-even numbers by hand (341 / 2,000 / 20 million x 1,000 = 85.25), and
+      corrected the cost ratio: the research quotes Rs 1.91 per rupee earned, but revenue plus loss over revenue gives
+      1.90, so the report uses marketing per rupee (1.17), which the filing figures support directly.</p>
+    <p class="note">Sources: RESEARCH.md (Muse, 24 Dec 2026) and the links in data/published_figures.csv and project.json.</p>
+  </section>
 </body>
 </html>

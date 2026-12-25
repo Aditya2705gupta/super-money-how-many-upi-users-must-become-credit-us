@@ -1,23 +1,34 @@
 {
-  "track": "REPLACE: product or data",
+  "track": "data",
   "teardown": "phone",
   "dataSource": {
-    "kind": "REPLACE: live, api, kaggle or synthetic",
-    "urls": [],
-    "why": ""
+    "kind": "live",
+    "urls": [
+      "https://www.medianama.com/2026/12/223-phonepe-google-pay-upi-share-november-2026/",
+      "https://inc42.com/buzz/navi-gains-upi-market-share-in-november-google-pay-and-paytm-slip/",
+      "https://www.medianama.com/2026/11/223-phonepe-google-pay-upi-share-october-2026/",
+      "https://www.medianama.com/2026/10/223-phonepe-google-pay-upi-share-sept-2026/"
+    ],
+    "why": "Monthly UPI transaction volume and value per app (super.money, PhonePe, Google Pay, Paytm, Navi, CRED, WhatsApp) and the UPI total, from NPCI app data as reported by MediaNama and Inc42; NPCI's own pages are disallowed by robots.txt."
   },
-  "title": "REPLACE: the outcome, not the tool",
-  "summary": "REPLACE: 2–3 sentences: the problem, what was built, the headline result",
-  "pitch": "REPLACE: one or two lines for the LinkedIn message, 40 words max",
-  "headlineMetric": "REPLACE: the one number, e.g. median refund wait 3.1 → 1.4 days",
+  "title": "super.money must grow credit users 1.38x to pay for marketing and 2.06x to break even",
+  "summary": "super.money earns about 85% of revenue from its loan marketplace but spent Rs 341 crore on marketing against Rs 292.4 crore revenue in FY26. I built a scorecard joining live NPCI app volumes with a synthetic payer-to-credit funnel. At Rs 2,000 a year per credit user, 85 of every 1,000 monthly UPI users must become credit users to cover marketing, against 62 that FY26 loan revenue implies.",
+  "pitch": "I sized how many super.money UPI payers must become credit users to pay for FY26 marketing: 85 per 1,000 against 62 today at Rs 2,000 each, a 1.38x lift whatever a credit user earns.",
+  "headlineMetric": "Credit users per 1,000 monthly UPI users: 62 today, 85 to cover marketing, 128 to break even",
   "skills": [
     "SQL",
-    "Python"
+    "Python",
+    "Tableau",
+    "ML (k-means cohort clustering)",
+    "Web scraping",
+    "Customer empathy",
+    "Product thinking",
+    "Business analysis"
   ],
   "intro": {
-    "problem": "REPLACE: what is broken today, one sentence",
-    "evidence": "REPLACE: the public evidence, one sentence",
-    "solution": "REPLACE: what this prototype does, one sentence",
-    "tryFirst": "REPLACE: the first thing to click or change"
+    "problem": "UPI brings super.money its users, but credit brings the money, and FY26 marketing (Rs 341 crore) was larger than all revenue (Rs 292.4 crore).",
+    "evidence": "FY26 filing: loan marketplace Rs 247.8 crore of Rs 292.4 crore revenue, loss Rs 263.8 crore. NPCI: 403.96 million super.money payments in Nov 2026.",
+    "solution": "Turns those numbers into the credit users needed per 1,000 monthly UPI users, by revenue per credit user, with a synthetic funnel and cohorts that show where they could come from.",
+    "tryFirst": "Tap \"Pay Rs 525\" in the phone, then flip to the team view and drag the revenue per credit user slider."
   }
 }

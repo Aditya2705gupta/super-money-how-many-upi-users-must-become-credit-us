@@ -1,0 +1,5 @@
+cohort,cohort_name,approved_not_adopted_per_1000,gap_cover_marketing,gap_break_even,max_pct_of_marketing_gap,max_pct_of_break_even_gap,pool_rank
+1,Transfer payers,23.6,23.3,66.0,100.0,36.0,2
+2,Small-ticket shoppers,15.5,23.3,66.0,67.0,24.0,4
+3,Occasional payers,21.8,23.3,66.0,94.0,33.0,3
+4,Frequent shoppers,23.8,23.3,66.0,100.0,36.0,1

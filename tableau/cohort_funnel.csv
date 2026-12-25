@@ -1,0 +1,5 @@
+cohort,cohort_name,payers,share_pct,txns_month,avg_ticket_rs,merchant_pct,cashback_rs_month,eligible_per_1000,approved_per_1000,adopted_per_1000,repaying_per_1000,cashback_rs_per_credit_user_year
+1,Transfer payers,5099,25.5,16.5,587.0,36.0,2.66,302.8,149.2,56.7,51.0,563.0
+2,Small-ticket shoppers,5053,25.3,16.5,224.0,64.0,3.27,309.5,103.3,42.0,34.6,936.0
+3,Occasional payers,4979,24.9,10.0,805.0,68.0,2.74,250.7,138.6,51.0,47.0,645.0
+4,Frequent shoppers,4869,24.3,38.4,556.0,64.0,4.86,419.0,197.0,99.4,90.2,587.0
